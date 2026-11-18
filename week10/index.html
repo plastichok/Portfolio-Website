@@ -1,9 +1,74 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <script>
-    window.location.replace("../404.html");
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Week 10 - Code as Nature · Fall 2026</title>
+
+  <link rel="stylesheet" href="../style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
 </head>
+
+<body>
+
+  <header>
+    <h1>Week 10: Becoming Virtual</h1>
+  </header>
+
+  <main>
+    <h2>✰ Exploring the boundaries of digital reality ✰</h2>
+
+    <model-viewer
+      id="character-viewer"
+      src="duck.glb"
+      ios-src="duck.usdz"
+      alt="An animated three-dimensional character"
+      camera-controls
+      autoplay
+      shadow-intensity="1"
+      exposure="1"
+      ar
+      ar-placement="floor"
+      ar-scale="auto"
+      ar-modes="webxr scene-viewer quick-look">
+
+      <!-- Only appears on phones and tablets that support AR -->
+      <button
+        id="ar-button"
+        class="ar-button"
+        slot="ar-button"
+        type="button">
+        [ VIEW IN YOUR SPACE ]
+      </button>
+
+    </model-viewer>
+  </main>
+
+<footer>
+
+  <nav class="page-nav">
+    <a href="../index.html">[ RETURN HOME ]</a>
+    <a href="javascript:history.back()">[ GO BACK ]</a>
+  </nav>
+
+  <p>Code as Nature · Fall 2026</p>
+
+</footer>
+
+  <!-- Load the model-viewer library for 3D models and AR -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.3.1/model-viewer.min.js"></script>
+
+  <!-- Load our own code -->
+  <script src="sketch.js"></script>
+
+  <!-- Load the star burst cursor effect -->
+  <script src="../cursor.js"></script>
+
+</body>
+
 </html>

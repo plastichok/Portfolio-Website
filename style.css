@@ -793,3 +793,58 @@ In 404.html this class is attached to <body>.
   object-fit: cover;
   background: black;
 }
+
+
+/* ========================================
+   WEEK 10: 3D MODEL
+
+   <model-viewer> shows the 3D duck.
+   It is given the same 640 x 480 size as the
+   p5.js sketches in the earlier weeks.
+======================================== */
+
+model-viewer {
+  display: block;
+  width: 640px;
+  max-width: 100%;
+
+  /* model-viewer is 150px tall by default; let aspect-ratio set the height */
+  height: auto;
+  aspect-ratio: 4 / 3;
+
+  background: white;
+}
+
+/*
+The AR button, styled like the page navigation.
+model-viewer only shows it on devices that support AR.
+*/
+
+.ar-button {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  padding: 2px 5px;
+  border: none;
+  background: white;
+  color: black;
+
+  /* Buttons don't use the page font unless we tell them to */
+  font: inherit;
+  cursor: pointer;
+}
+
+.ar-button:hover {
+  background: black;
+  color: white;
+}
+
+/* The homepage preview fills its whole square */
+
+.model-preview {
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
+}
