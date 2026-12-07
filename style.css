@@ -848,3 +848,214 @@ model-viewer only shows it on devices that support AR.
   height: 100vh;
   aspect-ratio: auto;
 }
+
+
+/* ========================================
+   WEEK 8 & 9: MULTIPLAYER SKETCHES
+
+   The short instructions under the
+   p5.party sketches.
+======================================== */
+
+.sketch-note {
+  max-width: 640px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+
+/* ========================================
+   HOMEPAGE: THE WEEK WHEEL
+
+   The weeks sit in a ring like radio stations.
+   radio.js places them and makes them grow
+   when the mouse comes near.
+======================================== */
+
+/*
+The homepage fills exactly one screen
+and doesn't scroll.
+*/
+
+.home {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* The name stays in the top left corner, above the wheel */
+
+.home header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+  pointer-events: none;
+}
+
+.home footer {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 2000;
+  pointer-events: none;
+}
+
+
+/* The wheel covers the whole window */
+
+.wheel {
+  position: fixed;
+  inset: 0;
+  padding: 0;
+}
+
+
+/* ========================================
+   ONE STATION (ONE WEEK)
+======================================== */
+
+.station {
+  /*
+  radio.js moves every station into place with
+  transform, starting from the top left corner.
+  */
+  position: absolute;
+  left: 0;
+  top: 0;
+
+  display: block;
+
+  /* Cut the preview into a circle */
+  border-radius: 50%;
+  overflow: hidden;
+
+  background: white;
+  box-shadow: 0 0 0 2px black;
+
+  /* Lets .station-empty size its number to the circle */
+  container-type: size;
+
+  /* radio.js changes the transform every frame */
+  will-change: transform;
+}
+
+/* Links turn black on hover elsewhere on the site; not here */
+.station:hover {
+  background: white;
+}
+
+.station iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+
+  /* The station link gets the clicks, not the sketch inside */
+  pointer-events: none;
+
+  /* Weeks that are not selected are faded and grey */
+  filter: grayscale(1);
+  opacity: 0.75;
+  transition: filter 0.3s, opacity 0.3s;
+}
+
+/* The selected week: full color and a thick ring */
+
+.station.is-selected {
+  box-shadow: 0 0 0 10px black;
+}
+
+.station.is-selected iframe {
+  filter: none;
+  opacity: 1;
+}
+
+/* The selected ring already shows keyboard focus */
+.station:focus-visible {
+  outline: none;
+}
+
+
+/* Weeks without a project yet: just their number */
+
+.station-empty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  height: 100%;
+
+  /* cqw = a percentage of the circle's width */
+  font-size: 40cqw;
+  font-weight: 200;
+  color: #999;
+}
+
+.station.is-selected .station-empty {
+  background: black;
+  color: white;
+}
+
+
+/* ========================================
+   THE TEXT IN THE MIDDLE
+======================================== */
+
+.tuner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+
+  /* radio.js sets --inner to the space inside the ring */
+  width: var(--inner, 300px);
+  max-width: 90vw;
+
+  text-align: center;
+  pointer-events: none;
+}
+
+.tuner p {
+  margin: 0;
+}
+
+.tuner-week {
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.tuner-title {
+  margin: 8px 0 !important;
+  font-size: clamp(18px, 3.2vmin, 34px);
+  line-height: 1.2;
+}
+
+.tuner-topic {
+  font-size: 13px;
+  color: #777;
+}
+
+/* A short fade-in every time the week changes */
+
+.wheel.tuned .tuner {
+  animation: tune-in 0.35s ease-out;
+}
+
+@keyframes tune-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel.tuned .tuner {
+    animation: none;
+  }
+}

@@ -43,22 +43,23 @@
 </head>
 
 
-<body>
+<!--
+class="home" lets our CSS style the homepage
+differently from the week pages.
+-->
+<body class="home">
 
 
   <!-- ========================================
        HEADER
        <header> contains introductory information
        at the beginning of the page.
-
-       It often contains a title, logo, description,
-       or navigation.
   ======================================== -->
 
   <header>
 
     <!-- <h1> is the main heading of the page -->
-    <h1>YEE.WAV</h1>
+    <h1>YEE</h1>
 
     <!-- <h2> is a secondary heading -->
     <h2>hihi</h2>
@@ -67,368 +68,210 @@
 
 
   <!-- ========================================
-       MAIN CONTENT
+       MAIN CONTENT: THE WEEK WHEEL
 
-       <main> contains the primary content of the page.
+       Every week is a circle ("station") placed
+       around a ring, like picking a radio station.
 
-       A page normally has one main section.
+       radio.js places the circles around the ring
+       and makes them grow when the mouse comes near,
+       like the macOS Dock.
+
+       Each station is an <a> link:
+       - href is the week it opens
+       - data-week, data-title and data-topic are
+         shown in the middle of the wheel when the
+         station is selected. They are not visible
+         by themselves; radio.js reads them.
+       - aria-label is read out by screen readers
   ======================================== -->
 
-  <main>
+  <main id="wheel" class="wheel">
 
 
-    <!-- ========================================
-         WEEK GRID
+    <!--
+    The text in the middle of the wheel.
+    radio.js changes it to the selected week.
+    -->
 
-         <div> is a general container used to group
-         elements together.
-
-         class="week-grid" gives this container a name
-         that our CSS can use to style it as a grid.
-    ======================================== -->
-
-    <div class="week-grid">
-
-
-      <!-- ========================================
-           WEEK 1
-      ======================================== -->
-
-      <!--
-      <a> creates a link.
-
-      href means "hypertext reference."
-      It tells the browser WHERE to go when the link is clicked.
-
-      Here the browser:
-      1. enters the folder "week1"
-      2. opens the file "index.html"
-
-      class="week" does NOT control where the link goes.
-      It gives the element a name that CSS can use to style it.
-      -->
-
-      <a href="week1/index.html" class="week">
-
-
-        <!--
-        <iframe> displays another webpage INSIDE this webpage.
-
-        src tells the browser which page should appear inside it.
-
-        Here we are displaying week1/preview.html.
-
-        That preview page runs the Week 1 p5.js sketch, so this
-        grid square contains a live version of the sketch instead
-        of a saved image.
-
-        tabindex="-1" prevents the iframe from becoming part of
-        keyboard navigation.
-        -->
-
-        <iframe
-          src="week1/preview.html"
-          class="week-preview"
-          tabindex="-1">
-        </iframe>
-
-        <!-- <h2> is a secondary heading -->
-        <h2>Week 1</h2>
-
-      </a>
-
-
-      <!-- ========================================
-           WEEK 2
-      ======================================== -->
-
-      <a href="week2/index.html" class="week">
-
-        <!--
-        Like Week 1, Week 2 uses a live <iframe> preview
-        that runs week2/preview.html instead of an image.
-        -->
-
-        <iframe
-          src="week2/preview.html"
-          class="week-preview"
-          tabindex="-1">
-        </iframe>
-
-        <h2>Week 2</h2>
-
-      </a>
-
-
-      <!-- ========================================
-           WEEK 3
-      ======================================== -->
-
-      <a href="week3/index.html" class="week">
-
-        <!--
-        Week 3 also uses a live <iframe> preview,
-        running the hand tracking sketch in week3/preview.html.
-
-        allow="camera" lets the page inside the iframe
-        use the webcam. Without it, the browser blocks the camera.
-        -->
-
-        <iframe
-          src="week3/preview.html"
-          class="week-preview"
-          allow="camera"
-          tabindex="-1">
-        </iframe>
-
-        <h2>Week 3</h2>
-
-      </a>
-
-
-      <!-- ========================================
-           WEEK 4
-      ======================================== -->
-
-      <a href="week4/index.html" class="week">
-
-        <!--
-        <img> places an image on the webpage.
-
-        src tells the browser WHERE to find the image.
-
-        Here:
-        images/week4.jpg
-
-        means:
-        1. enter the "images" folder
-        2. find the file "week4.jpg"
-
-        alt provides a text description of the image.
-        It is used by screen readers for accessibility
-        and can appear if the image cannot be loaded.
-        -->
-
-        <img src="images/week4.jpg" alt="Week 4">
-
-        <h2>Week 4</h2>
-
-      </a>
-
-
-      <!-- ========================================
-           WEEK 5
-      ======================================== -->
-
-      <a href="week5/index.html" class="week">
-
-        <iframe
-          src="week5/preview.html"
-          class="week-preview"
-          tabindex="-1">
-        </iframe>
-
-        <h2>Week 5</h2>
-
-      </a>
-
-
-      <!-- ========================================
-           WEEK 6
-      ======================================== -->
-
-      <a href="week6/index.html" class="week">
-
-        <iframe
-          src="week6/preview.html"
-          class="week-preview"
-          tabindex="-1">
-        </iframe>
-
-        <h2>Week 6</h2>
-
-      </a>
-
-
-      <!-- ========================================
-           WEEK 7
-      ======================================== -->
-
-      <a href="week7/index.html" class="week">
-
-        <img src="images/week7.jpg" alt="Week 7">
-
-        <h2>Week 7</h2>
-
-      </a>
-
-
-      <!-- ========================================
-           WEEK 8
-      ======================================== -->
-
-      <a href="week8/index.html" class="week">
-
-        <img src="images/week8.jpg" alt="Week 8">
-
-        <h2>Week 8</h2>
-
-      </a>
-
-
-      <!-- ========================================
-           WEEK 9
-      ======================================== -->
-
-      <a href="week9/index.html" class="week">
-
-        <img src="images/week9.jpg" alt="Week 9">
-
-        <h2>Week 9</h2>
-
-      </a>
-
-
-      <!-- ========================================
-           WEEK 10
-      ======================================== -->
-
-      <a href="week10/index.html" class="week">
-
-        <iframe
-          src="week10/preview.html"
-          class="week-preview"
-          tabindex="-1">
-        </iframe>
-
-        <h2>Week 10</h2>
-
-      </a>
-
-
-      <!-- ========================================
-           WEEK 11
-      ======================================== -->
-
-      <a href="week11/index.html" class="week">
-
-        <img src="images/week11.jpg" alt="Week 11">
-
-        <h2>Week 11</h2>
-
-      </a>
-
-
-      <!-- ========================================
-           WEEK 12
-      ======================================== -->
-
-      <a href="week12/index.html" class="week">
-
-        <img src="images/week12.jpg" alt="Week 12">
-
-        <h2>Week 12</h2>
-
-      </a>
-
-
-      <!-- ========================================
-           WEEK 13
-      ======================================== -->
-
-      <a href="week13/index.html" class="week">
-
-        <img src="images/week13.jpg" alt="Week 13">
-
-        <h2>Week 13</h2>
-
-      </a>
-
-
-      <!-- ========================================
-           WEEK 14
-      ======================================== -->
-
-      <a href="week14/index.html" class="week">
-
-        <img src="images/week14.jpg" alt="Week 14">
-
-        <h2>Week 14</h2>
-
-      </a>
-
-
+    <div class="tuner" aria-live="polite">
+      <p class="tuner-week" id="tuner-week">FALL 2026</p>
+      <p class="tuner-title" id="tuner-title">Code as Nature</p>
+      <p class="tuner-topic" id="tuner-topic">pick a week</p>
     </div>
+
+
+    <!--
+    Each <iframe> shows a live preview.html of that week,
+    cut into a circle by our CSS.
+
+    tabindex="-1" keeps the iframe out of keyboard navigation,
+    so the Tab key moves between the weeks instead.
+
+    allow="camera" (Week 3) lets that preview use the webcam.
+
+    Weeks without a project yet show their number instead.
+    -->
+
+      <!-- WEEK 1 -->
+      <a
+        href="week1/index.html"
+        class="station"
+        data-week="1"
+        data-title="Nature Computes"
+        data-topic="How the Universe Thinks Without a Brain"
+        aria-label="Week 1: Nature Computes">
+        <iframe src="week1/preview.html" tabindex="-1" title=""></iframe>
+      </a>
+
+      <!-- WEEK 2 -->
+      <a
+        href="week2/index.html"
+        class="station"
+        data-week="2"
+        data-title=""
+        data-topic="Specters of the Web"
+        aria-label="Week 2">
+        <iframe src="week2/preview.html" tabindex="-1" title=""></iframe>
+      </a>
+
+      <!-- WEEK 3 -->
+      <a
+        href="week3/index.html"
+        class="station"
+        data-week="3"
+        data-title=""
+        data-topic="On Centaurism"
+        aria-label="Week 3">
+        <iframe src="week3/preview.html" tabindex="-1" title="" allow="camera"></iframe>
+      </a>
+
+      <!-- WEEK 4 -->
+      <a
+        href="week4/index.html"
+        class="station"
+        data-week="4"
+        data-title="Fist Slit Scan"
+        data-topic="Art, Automation and Authoritarianism"
+        aria-label="Week 4: Fist Slit Scan">
+        <iframe src="week4/preview.html" tabindex="-1" title=""></iframe>
+      </a>
+
+      <!-- WEEK 5 -->
+      <a
+        href="week5/index.html"
+        class="station"
+        data-week="5"
+        data-title="Digital Occultism"
+        data-topic="Digital Occultism and Meme Magick"
+        aria-label="Week 5: Digital Occultism">
+        <iframe src="week5/preview.html" tabindex="-1" title=""></iframe>
+      </a>
+
+      <!-- WEEK 6 -->
+      <a
+        href="week6/index.html"
+        class="station"
+        data-week="6"
+        data-title="Digital Occultism"
+        data-topic="Excavating AI"
+        aria-label="Week 6: Digital Occultism">
+        <iframe src="week6/preview.html" tabindex="-1" title=""></iframe>
+      </a>
+
+      <!-- WEEK 7 -->
+      <a
+        href="week7/index.html"
+        class="station"
+        data-week="7"
+        data-title="Brick Breaker"
+        data-topic="Recap"
+        aria-label="Week 7: Brick Breaker">
+        <iframe src="week7/preview.html" tabindex="-1" title=""></iframe>
+      </a>
+
+      <!-- WEEK 8 -->
+      <a
+        href="week8/index.html"
+        class="station"
+        data-week="8"
+        data-title="Someone&#39;s Pet"
+        data-topic="Networked Systems"
+        aria-label="Week 8: Someone&#39;s Pet">
+        <iframe src="week8/preview.html" tabindex="-1" title=""></iframe>
+      </a>
+
+      <!-- WEEK 9 -->
+      <a
+        href="week9/index.html"
+        class="station"
+        data-week="9"
+        data-title="Who Is Moving the Planchette?"
+        data-topic="Black Gooey Universe"
+        aria-label="Week 9: Who Is Moving the Planchette?">
+        <iframe src="week9/preview.html" tabindex="-1" title=""></iframe>
+      </a>
+
+      <!-- WEEK 10 -->
+      <a
+        href="week10/index.html"
+        class="station"
+        data-week="10"
+        data-title="Becoming Virtual"
+        data-topic="Becoming Virtual"
+        aria-label="Week 10: Becoming Virtual">
+        <iframe src="week10/preview.html" tabindex="-1" title=""></iframe>
+      </a>
+
+      <!-- WEEK 11 -->
+      <a
+        href="week11/index.html"
+        class="station"
+        data-week="11"
+        data-title=""
+        data-topic="Simulated Worlds"
+        aria-label="Week 11">
+        <span class="station-empty">11</span>
+      </a>
+
+      <!-- WEEK 12 -->
+      <a
+        href="week12/index.html"
+        class="station"
+        data-week="12"
+        data-title=""
+        data-topic="Simulated Worlds II"
+        aria-label="Week 12">
+        <span class="station-empty">12</span>
+      </a>
+
+      <!-- WEEK 13 -->
+      <a
+        href="week13/index.html"
+        class="station"
+        data-week="13"
+        data-title=""
+        data-topic="Transcoding and Transmediality"
+        aria-label="Week 13">
+        <span class="station-empty">13</span>
+      </a>
+
+      <!-- WEEK 14 -->
+      <a
+        href="week14/index.html"
+        class="station"
+        data-week="14"
+        data-title=""
+        data-topic="Final"
+        aria-label="Week 14">
+        <span class="station-empty">14</span>
+      </a>
 
   </main>
 
 
   <!-- ========================================
-       NAVIGATION
-
-       <nav> groups links that help visitors move
-       around the website.
-
-       Navigation does NOT have to be at the bottom.
-
-       A <nav> could appear:
-       - inside the header
-       - above the main content
-       - in a sidebar
-       - at the bottom
-       - inside a footer
-
-       We are placing this navigation near the bottom
-       because we want these controls at the end of
-       every page.
-  ======================================== -->
-
-  <nav class="page-nav">
-
-
-    <!--
-    <a> creates a link.
-
-    href="index.html" tells the browser to open
-    the index.html file in the current folder.
-
-    Because this is already the homepage, this link
-    simply reloads the homepage.
-    -->
-
-    <a href="index.html">[ RETURN HOME ]</a>
-
-
-    <!--
-    This link uses JavaScript instead of a file path.
-
-    history.back() tells the browser to return to
-    the previous page in its browsing history.
-    -->
-
-    <a href="javascript:history.back()">[ GO BACK ]</a>
-
-
-  </nav>
-
-
-  <!-- ========================================
        FOOTER
-
-       <footer> contains information that belongs
-       at the end of the page.
-
-       A footer is NOT the same thing as navigation.
-
-       Footers often contain:
-       - credits
-       - dates
-       - copyright information
-       - contact information
-       - additional links
-
-       A footer CAN contain navigation, but it
-       doesn't have to.
   ======================================== -->
 
   <footer>
@@ -438,6 +281,9 @@
 
   </footer>
 
+
+  <!-- Places the weeks around the wheel and adds the Dock effect -->
+  <script src="radio.js"></script>
 
   <!--
   Loads the star burst effect that plays

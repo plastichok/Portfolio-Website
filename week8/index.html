@@ -1,9 +1,60 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <script>
-    window.location.replace("../404.html");
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Week 8 - Code as Nature · Fall 2026</title>
+
+  <link rel="stylesheet" href="../style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
 </head>
+
+<body>
+
+  <header>
+    <h1>Week 8: Someone's Pet</h1>
+  </header>
+
+  <main>
+    <h2>One creature, raised by everyone on this page 🐾</h2>
+
+    <div id="sketch"></div>
+
+    <p class="sketch-note">
+      Click the creature to pet it. Click anywhere else to drop your snack.<br>
+      Pet it together with someone else for a group hug. Feed it too much and it burps.<br>
+      Send this page to a friend: you are both looking after the same creature.
+    </p>
+  </main>
+
+<footer>
+
+  <nav class="page-nav">
+    <a href="../index.html">[ RETURN HOME ]</a>
+    <a href="javascript:history.back()">[ GO BACK ]</a>
+  </nav>
+
+  <p>Code as Nature · Fall 2026</p>
+
+</footer>
+
+  <!-- Load the p5.js library (p5.party needs version 1 for preload) -->
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/p5.min.js"></script>
+
+  <!-- Load p5.party, which shares data between everyone connected -->
+  <script src="https://cdn.jsdelivr.net/npm/p5.party@0.16.0/dist/p5.party.js"></script>
+
+  <!-- Load our own code -->
+  <script src="sketch.js"></script>
+
+  <!-- Load the star burst cursor effect -->
+  <script src="../cursor.js"></script>
+
+</body>
+
 </html>

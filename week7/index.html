@@ -1,9 +1,56 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <script>
-    window.location.replace("../404.html");
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Week 7 - Code as Nature · Fall 2026</title>
+
+  <link rel="stylesheet" href="../style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
 </head>
+
+<body>
+
+  <header>
+    <h1>Week 7: Brick Breaker</h1>
+  </header>
+
+  <main>
+    <h2>Break every brick to see what's behind them ▦</h2>
+
+    <div id="sketch"></div>
+
+    <p class="sketch-note">
+      Move the mouse (or ← →) to move the paddle. Click or press SPACE to launch the ball.<br>
+      Black bricks need two hits. You have three lives.
+    </p>
+  </main>
+
+<footer>
+
+  <nav class="page-nav">
+    <a href="../index.html">[ RETURN HOME ]</a>
+    <a href="javascript:history.back()">[ GO BACK ]</a>
+  </nav>
+
+  <p>Code as Nature · Fall 2026</p>
+
+</footer>
+
+  <!-- Load the p5.js library -->
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/p5.min.js"></script>
+
+  <!-- Load our own code -->
+  <script src="sketch.js"></script>
+
+  <!-- Load the star burst cursor effect -->
+  <script src="../cursor.js"></script>
+
+</body>
+
 </html>

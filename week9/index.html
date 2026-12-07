@@ -1,9 +1,61 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <script>
-    window.location.replace("../404.html");
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Week 9 - Code as Nature · Fall 2026</title>
+
+  <link rel="stylesheet" href="../style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
 </head>
+
+<body>
+
+  <header>
+    <h1>Week 9: Who Is Moving the Planchette?</h1>
+  </header>
+
+  <main>
+    <h2>A ouija board everyone pushes at once ☾</h2>
+
+    <div id="sketch"></div>
+
+    <p class="sketch-note">
+      Press on the planchette and drag. Everyone holding it pulls at the same time,
+      so it goes where the crowd's hands average out, plus a drift nobody controls.<br>
+      Rest it on a letter to spell. YES and NO answer, GOODBYE clears the board.<br>
+      Leave it alone and the board starts talking by itself.
+    </p>
+  </main>
+
+<footer>
+
+  <nav class="page-nav">
+    <a href="../index.html">[ RETURN HOME ]</a>
+    <a href="javascript:history.back()">[ GO BACK ]</a>
+  </nav>
+
+  <p>Code as Nature · Fall 2026</p>
+
+</footer>
+
+  <!-- Load the p5.js library (p5.party needs version 1 for preload) -->
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/p5.min.js"></script>
+
+  <!-- Load p5.party, which shares data between everyone connected -->
+  <script src="https://cdn.jsdelivr.net/npm/p5.party@0.16.0/dist/p5.party.js"></script>
+
+  <!-- Load our own code -->
+  <script src="sketch.js"></script>
+
+  <!-- Load the star burst cursor effect -->
+  <script src="../cursor.js"></script>
+
+</body>
+
 </html>
