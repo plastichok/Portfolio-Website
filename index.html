@@ -51,23 +51,6 @@ differently from the week pages.
 
 
   <!-- ========================================
-       HEADER
-       <header> contains introductory information
-       at the beginning of the page.
-  ======================================== -->
-
-  <header>
-
-    <!-- <h1> is the main heading of the page -->
-    <h1>YEE</h1>
-
-    <!-- <h2> is a secondary heading -->
-    <h2>hihi</h2>
-
-  </header>
-
-
-  <!-- ========================================
        MAIN CONTENT: THE WEEK WHEEL
 
        Every week is a circle ("station") placed
@@ -79,10 +62,10 @@ differently from the week pages.
 
        Each station is an <a> link:
        - href is the week it opens
-       - data-week, data-title and data-topic are
-         shown in the middle of the wheel when the
-         station is selected. They are not visible
-         by themselves; radio.js reads them.
+       - data-title is shown in the middle of the
+         wheel when the station is selected (weeks
+         without a title show data-topic instead).
+         radio.js reads them.
        - aria-label is read out by screen readers
   ======================================== -->
 
@@ -95,9 +78,7 @@ differently from the week pages.
     -->
 
     <div class="tuner" aria-live="polite">
-      <p class="tuner-week" id="tuner-week">FALL 2026</p>
       <p class="tuner-title" id="tuner-title">Code as Nature</p>
-      <p class="tuner-topic" id="tuner-topic">pick a week</p>
     </div>
 
 
@@ -109,8 +90,6 @@ differently from the week pages.
     so the Tab key moves between the weeks instead.
 
     allow="camera" (Week 3) lets that preview use the webcam.
-
-    Weeks without a project yet show their number instead.
     -->
 
       <!-- WEEK 1 -->
@@ -223,63 +202,7 @@ differently from the week pages.
         <iframe src="week10/preview.html" tabindex="-1" title=""></iframe>
       </a>
 
-      <!-- WEEK 11 -->
-      <a
-        href="week11/index.html"
-        class="station"
-        data-week="11"
-        data-title=""
-        data-topic="Simulated Worlds"
-        aria-label="Week 11">
-        <span class="station-empty">11</span>
-      </a>
-
-      <!-- WEEK 12 -->
-      <a
-        href="week12/index.html"
-        class="station"
-        data-week="12"
-        data-title=""
-        data-topic="Simulated Worlds II"
-        aria-label="Week 12">
-        <span class="station-empty">12</span>
-      </a>
-
-      <!-- WEEK 13 -->
-      <a
-        href="week13/index.html"
-        class="station"
-        data-week="13"
-        data-title=""
-        data-topic="Transcoding and Transmediality"
-        aria-label="Week 13">
-        <span class="station-empty">13</span>
-      </a>
-
-      <!-- WEEK 14 -->
-      <a
-        href="week14/index.html"
-        class="station"
-        data-week="14"
-        data-title=""
-        data-topic="Final"
-        aria-label="Week 14">
-        <span class="station-empty">14</span>
-      </a>
-
   </main>
-
-
-  <!-- ========================================
-       FOOTER
-  ======================================== -->
-
-  <footer>
-
-    <!-- <p> creates a paragraph -->
-    <p>HOKYEE MAN</p>
-
-  </footer>
 
 
   <!-- Places the weeks around the wheel and adds the Dock effect -->

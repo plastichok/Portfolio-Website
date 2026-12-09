@@ -6,6 +6,8 @@
    like the macOS Dock. The circles next to the
    big one move aside to make room.
 
+   - The ring slowly turns clockwise. It stops while
+     the mouse is on a circle.
    - Move the mouse along the ring to pick a week.
    - Click a circle to open that week.
    - Scroll, or use the arrow keys, to step through the weeks.
@@ -22,9 +24,10 @@ const wheel = document.querySelector("#wheel");
 const stations = Array.from(wheel.querySelectorAll(".station"));
 const count = stations.length;
 
-const tunerWeek = document.querySelector("#tuner-week");
 const tunerTitle = document.querySelector("#tuner-title");
-const tunerTopic = document.querySelector("#tuner-topic");
+
+/* The title shown when no week is picked ("Code as Nature") */
+const homeTitle = tunerTitle.textContent;
 
 
 /* ----------------------------------------
@@ -42,6 +45,12 @@ const EASE = 0.18;
 
 /* The ring's size, compared to the window */
 const RING_SIZE = 0.37;
+
+/* How many seconds the ring takes to turn all the way round */
+const SPIN_SECONDS = 60;
+
+/* Some visitors ask their computer to reduce motion: then it doesn't turn */
+const stillRing = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 
 /* ----------------------------------------
@@ -71,6 +80,11 @@ circles around it grow, so the ring doesn't spin.
 Measured in "stations": 0.5 is the middle of the first one.
 */
 let anchor = 0.5;
+
+/* How far the ring has turned, and how fast it is turning now */
+let spin = 0;
+let spinSpeed = 0;
+let lastTime = performance.now();
 
 
 /* ----------------------------------------
@@ -107,7 +121,7 @@ function layout() {
 /* The angle of station i when every circle is the same size.
    Week 1 sits at the top, the rest go clockwise. */
 function restingAngle(i) {
-  return -Math.PI / 2 + (i / count) * Math.PI * 2;
+  return -Math.PI / 2 + spin + (i / count) * Math.PI * 2;
 }
 
 function restingPosition(i) {
@@ -173,17 +187,25 @@ function smoothstep(edge0, edge1, x) {
    WHICH WEEK IS UNDER THE MOUSE?
 ---------------------------------------- */
 
-function updateFromPointer() {
-  if (!pointer || mode !== "pointer") return;
+/* Is the mouse close enough to the ring to pick a week? */
+function nearRing() {
+  if (!pointer) return false;
 
   const fromCenter = Math.hypot(pointer.x - centerX, pointer.y - centerY);
-  const fromRing = Math.abs(fromCenter - radius);
+  return Math.abs(fromCenter - radius) <= base * 1.1;
+}
 
-  /* Too far from the ring: keep the last week selected */
-  if (fromRing > base * 1.1) return;
+function updateFromPointer() {
+  if (mode !== "pointer") return;
+
+  /* Not on any circle: show "Code as Nature" again */
+  if (!nearRing()) {
+    deselect();
+    return;
+  }
 
   /* The mouse's position around the ring, in "stations" */
-  let a = Math.atan2(pointer.y - centerY, pointer.x - centerX) + Math.PI / 2;
+  let a = Math.atan2(pointer.y - centerY, pointer.x - centerX) + Math.PI / 2 - spin;
   a = ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
   const position = (a / (Math.PI * 2)) * count;
 
@@ -207,14 +229,22 @@ function select(i) {
   const station = stations[i];
   station.classList.add("is-selected");
 
-  /* Show its information in the middle */
-  const week = station.dataset.week;
-  const title = station.dataset.title;
-  const topic = station.dataset.topic;
+  /* Show its title in the middle (or its topic, if it has no title) */
+  showTitle(station.dataset.title || station.dataset.topic || "");
+}
 
-  tunerWeek.textContent = "WEEK " + String(week).padStart(2, "0");
-  tunerTitle.textContent = title || topic || "";
-  tunerTopic.textContent = title ? topic : "";
+
+function deselect() {
+  if (selected < 0) return;
+
+  stations[selected].classList.remove("is-selected");
+  selected = -1;
+  showTitle(homeTitle);
+}
+
+
+function showTitle(text) {
+  tunerTitle.textContent = text;
 
   /* Restart the little fade-in */
   wheel.classList.remove("tuned");
@@ -235,7 +265,32 @@ function step(direction) {
    DRAWING EVERY FRAME
 ---------------------------------------- */
 
-function frame() {
+/* Is the mouse resting on one of the circles? */
+function isHovering() {
+  if (!pointer || mode !== "pointer") return false;
+
+  const fromCenter = Math.hypot(pointer.x - centerX, pointer.y - centerY);
+  return Math.abs(fromCenter - radius) < base * 0.75;
+}
+
+
+function frame(now) {
+  const dt = Math.min((now - lastTime) / 1000, 0.1);
+  lastTime = now;
+
+  /*
+  Turn clockwise, unless the mouse is on a circle
+  or a week was picked with the keyboard or a tap.
+  The speed eases in and out, so it never jumps.
+  */
+  const paused = isHovering() || mode === "keys" || stillRing.matches;
+  const targetSpeed = paused ? 0 : (Math.PI * 2) / SPIN_SECONDS;
+  spinSpeed += (targetSpeed - spinSpeed) * Math.min(dt * 4, 1);
+  spin = (spin + spinSpeed * dt) % (Math.PI * 2);
+
+  /* The ring turns under a still mouse too, so check every frame */
+  updateFromPointer();
+
   const targets = targetScales();
 
   for (let i = 0; i < count; i++) {
@@ -264,7 +319,7 @@ function frame() {
   for (let i = 0; i < anchorIndex; i++) anchorBefore += scales[i];
   anchorBefore += anchorFraction * scales[anchorIndex];
 
-  const anchorAngle = -Math.PI / 2 + ((anchor - 0.5) / count) * Math.PI * 2;
+  const anchorAngle = -Math.PI / 2 + spin + ((anchor - 0.5) / count) * Math.PI * 2;
 
   for (let i = 0; i < count; i++) {
     const angle = anchorAngle + ((before[i] - anchorBefore) / total) * Math.PI * 2;
@@ -306,6 +361,17 @@ window.addEventListener("pointermove", (event) => {
 
 window.addEventListener("pointerdown", (event) => {
   pointerType = event.pointerType;
+
+  /* Tapping or clicking outside the circles lets the ring turn again */
+  if (!event.target.closest(".station")) {
+    mode = "pointer";
+    if (event.pointerType !== "mouse") pointer = null;
+  }
+});
+
+/* A finger lifted off the screen is no longer "on" a circle */
+window.addEventListener("pointerup", (event) => {
+  if (event.pointerType !== "mouse") pointer = null;
 });
 
 /* The mouse left the window: everything shrinks back */

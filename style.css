@@ -883,25 +883,6 @@ and doesn't scroll.
   overflow: hidden;
 }
 
-/* The name stays in the top left corner, above the wheel */
-
-.home header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 2000;
-  pointer-events: none;
-}
-
-.home footer {
-  position: fixed;
-  left: 0;
-  bottom: 0;
-  z-index: 2000;
-  pointer-events: none;
-}
-
-
 /* The wheel covers the whole window */
 
 .wheel {
@@ -933,9 +914,6 @@ and doesn't scroll.
   background: white;
   box-shadow: 0 0 0 2px black;
 
-  /* Lets .station-empty size its number to the circle */
-  container-type: size;
-
   /* radio.js changes the transform every frame */
   will-change: transform;
 }
@@ -953,49 +931,17 @@ and doesn't scroll.
 
   /* The station link gets the clicks, not the sketch inside */
   pointer-events: none;
-
-  /* Weeks that are not selected are faded and grey */
-  filter: grayscale(1);
-  opacity: 0.75;
-  transition: filter 0.3s, opacity 0.3s;
 }
 
-/* The selected week: full color and a thick ring */
+/* The selected week gets a thick ring */
 
 .station.is-selected {
   box-shadow: 0 0 0 10px black;
 }
 
-.station.is-selected iframe {
-  filter: none;
-  opacity: 1;
-}
-
 /* The selected ring already shows keyboard focus */
 .station:focus-visible {
   outline: none;
-}
-
-
-/* Weeks without a project yet: just their number */
-
-.station-empty {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  width: 100%;
-  height: 100%;
-
-  /* cqw = a percentage of the circle's width */
-  font-size: 40cqw;
-  font-weight: 200;
-  color: #999;
-}
-
-.station.is-selected .station-empty {
-  background: black;
-  color: white;
 }
 
 
@@ -1021,20 +967,9 @@ and doesn't scroll.
   margin: 0;
 }
 
-.tuner-week {
-  font-size: 13px;
-  letter-spacing: 3px;
-}
-
 .tuner-title {
-  margin: 8px 0 !important;
   font-size: clamp(18px, 3.2vmin, 34px);
   line-height: 1.2;
-}
-
-.tuner-topic {
-  font-size: 13px;
-  color: #777;
 }
 
 /* A short fade-in every time the week changes */

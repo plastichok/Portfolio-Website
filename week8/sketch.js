@@ -39,6 +39,17 @@ const BURP_SIZE = 105;
 const SERVER = "wss://demoserver.p5party.org";
 const APP_NAME = "code-as-nature-f26_someones-pet";
 
+// Colours
+const INK = "#2b1b3d";
+const SKY_TOP = "#bfe6ff";
+const SKY_BOTTOM = "#ffe3cc";
+const GRASS = "#69db7c";
+const GRASS_DARK = "#2f9e44";
+const HAPPY_COLOR = "#ff6fa5";
+const SAD_COLOR = "#6c8cff";
+const STARVING_COLOR = "#a8a3b3";
+const HEART_COLOR = "#ff3d7f";
+
 // Each visitor gets one snack to drop
 const SNACKS = ["🍙", "🐟", "🍩", "🥕", "🍓", "🧀", "🍪", "🍤", "🥟", "🍌"];
 
@@ -206,6 +217,7 @@ function draw() {
   translate(viewX, viewY);
   scale(viewScale);
 
+  drawSky();
   drawGround();
   drawFood(p.food);
   drawPet(p);
@@ -434,7 +446,7 @@ function onPet(data) {
 
   // Everyone: draw hearts where it was petted
   for (let i = 0; i < 3; i++) {
-    addParticle(data.x, data.y, "♥", random(-60, 60), random(-120, -60));
+    addParticle(data.x, data.y, "♥", random(-60, 60), random(-120, -60), 18, HEART_COLOR);
   }
 
   if (!amBrain || !sim) return;
@@ -462,7 +474,7 @@ function onChomp(data) {
   if (!data) return;
 
   for (let i = 0; i < 6; i++) {
-    addParticle(data.x, FLOOR - 15, "·", random(-90, 90), random(-200, -80));
+    addParticle(data.x, FLOOR - 15, "●", random(-90, 90), random(-200, -80), 8, "#e8a33d");
   }
 }
 
@@ -470,7 +482,7 @@ function onChomp(data) {
 function onBurp(data) {
   lastBurp = millis();
   if (!data) return;
-  addParticle(data.x, petY({ size: BASE_SIZE }) - 80, "BURP!", 0, -40, 32);
+  addParticle(data.x, petY({ size: BASE_SIZE }) - 80, "BURP!", 0, -40, 32, "#37b24d");
 }
 
 
@@ -480,9 +492,10 @@ function onHug(data) {
 
   for (let i = 0; i < 20; i++) {
     let a = random(TWO_PI);
-    addParticle(data.x, FLOOR - 60, "♥", cos(a) * 200, sin(a) * 200 - 80);
+    let rainbow = ["#ff4d6d", "#ff922b", "#fcc419", "#51cf66", "#339af0", "#845ef7"];
+    addParticle(data.x, FLOOR - 60, "♥", cos(a) * 200, sin(a) * 200 - 80, 18, random(rainbow));
   }
-  addParticle(data.x, FLOOR - 150, "GROUP HUG", 0, -30, 28);
+  addParticle(data.x, FLOOR - 150, "GROUP HUG", 0, -30, 28, HEART_COLOR);
 }
 
 
@@ -520,15 +533,30 @@ function petY(p) {
 }
 
 
+// A soft sky, from blue at the top to peach at the ground
+function drawSky() {
+  let ctx = drawingContext;
+  let gradient = ctx.createLinearGradient(0, 0, 0, FLOOR);
+  gradient.addColorStop(0, SKY_TOP);
+  gradient.addColorStop(1, SKY_BOTTOM);
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, W, FLOOR);
+}
+
+
 function drawGround() {
-  stroke(0);
+  noStroke();
+  fill(GRASS);
+  rect(0, FLOOR, W, H - FLOOR);
+
+  stroke(GRASS_DARK);
   strokeWeight(2);
   line(0, FLOOR, W, FLOOR);
 
   // Little grass marks
-  strokeWeight(1);
   for (let x = 10; x < W; x += 37) {
-    line(x, FLOOR, x + 4, FLOOR - 6);
+    line(x, FLOOR, x + 4, FLOOR - 7);
+    line(x + 6, FLOOR, x + 3, FLOOR - 5);
   }
 }
 
@@ -563,8 +591,13 @@ function drawPet(p) {
   if (hugging) squash = 0.06 * sin(t * 25);
   scale(1 + breathe + squash, 1 - breathe - squash);
 
-  // Body: a wobbly blob. Grey when starving.
-  let bodyColor = p.full < 15 ? 110 : 0;
+  // Body: a wobbly blob.
+  // Pink when happy, blue when sad, grey when starving,
+  // a little darker while asleep.
+  let bodyColor = lerpColor(color(SAD_COLOR), color(HAPPY_COLOR), constrain(p.happy / 100, 0, 1));
+  if (p.full < 15) bodyColor = color(STARVING_COLOR);
+  if (p.sleeping) bodyColor = lerpColor(bodyColor, color(INK), 0.25);
+
   fill(bodyColor);
   noStroke();
 
@@ -576,9 +609,17 @@ function drawPet(p) {
   }
   endShape(CLOSE);
 
-  // Little feet
+  // Little feet, a darker shade of the body
+  fill(lerpColor(bodyColor, color(INK), 0.35));
   ellipse(-r * 0.45, r * 0.8, r * 0.35, r * 0.2);
   ellipse(r * 0.45, r * 0.8, r * 0.35, r * 0.2);
+
+  // Rosy cheeks
+  if (!p.sleeping && p.full >= 15) {
+    fill(255, 90, 140, 130);
+    ellipse(-r * 0.55, r * 0.12, r * 0.22, r * 0.14);
+    ellipse(r * 0.55, r * 0.12, r * 0.22, r * 0.14);
+  }
 
   // ---- EYES ----
 
@@ -593,14 +634,14 @@ function drawPet(p) {
 
     if (p.sleeping) {
       // Closed eyes
-      stroke(255);
+      stroke(INK);
       strokeWeight(3);
       noFill();
       arc(ex, eyeY, r * 0.25, r * 0.15, 0, PI);
       noStroke();
     } else if (hugging) {
       // Happy eyes: ^ ^
-      stroke(255);
+      stroke(INK);
       strokeWeight(3);
       noFill();
       arc(ex, eyeY + 4, r * 0.25, r * 0.25, PI, TWO_PI);
@@ -616,20 +657,24 @@ function drawPet(p) {
         px = cos(a) * r * 0.07;
         py = sin(a) * r * 0.08;
       }
-      fill(0);
+      fill(INK);
       ellipse(ex + px, eyeY + py, r * 0.14, r * 0.16);
+
+      // A tiny shine in each eye
+      fill(255);
+      ellipse(ex + px + r * 0.03, eyeY + py - r * 0.04, r * 0.05, r * 0.05);
     }
   }
 
   // ---- MOUTH ----
 
   let mouthY = r * 0.2;
-  stroke(255);
+  stroke(INK);
   strokeWeight(3);
   noFill();
 
   if (eating || burping) {
-    fill(255);
+    fill(INK);
     noStroke();
     ellipse(0, mouthY + 4, r * 0.3, r * 0.3);
   } else if (p.sleeping) {
@@ -660,13 +705,13 @@ function drawPet(p) {
     let tw = textWidth(words) + 20;
 
     fill(255);
-    stroke(0);
+    stroke(INK);
     strokeWeight(1.5);
     rect(x - tw / 2, by - 14, tw, 28, 14);
     triangle(x - 6, by + 14, x + 6, by + 14, x, by + 22);
 
     noStroke();
-    fill(0);
+    fill(hugging || words === "♥" ? HEART_COLOR : INK);
     text(words, x, by);
   }
 }
@@ -681,10 +726,27 @@ function drawCursors() {
     if (!g || g === me || !g.inside || g.preview) continue;
     if (typeof g.x !== "number" || typeof g.y !== "number") continue;
 
-    fill(0);
-    ellipse(g.x, g.y, 6, 6);
+    // Every visitor gets their own colour, worked out from their id
+    fill(guestColor(g));
+    ellipse(g.x, g.y, 10, 10);
+    fill(INK);
     text(typeof g.snack === "string" ? g.snack : "?", g.x + 14, g.y - 12);
   }
+}
+
+
+function guestColor(g) {
+  let id = typeof g.id === "string" ? g.id : "";
+  let hash = 0;
+  for (let i = 0; i < id.length; i++) {
+    hash = (hash * 31 + id.charCodeAt(i)) % 360;
+  }
+
+  push();
+  colorMode(HSB, 360, 100, 100);
+  let c = color(hash, 70, 95);
+  pop();
+  return c;
 }
 
 
@@ -709,24 +771,24 @@ function nearestCursor(x, y) {
 
 function drawHUD(p) {
   noStroke();
-  fill(0);
+  fill(INK);
   textSize(13);
   textAlign(LEFT, CENTER);
 
-  drawBar(16, 22, "FULL", p.full);
-  drawBar(16, 44, "HAPPY", p.happy);
+  drawBar(16, 22, "FULL", p.full, "#ff922b");
+  drawBar(16, 44, "HAPPY", p.happy, "#f06595");
 
   // How many people are raising it
   let people = guests.filter((g) => g && !g.preview).length;
   textAlign(RIGHT, CENTER);
-  fill(0);
+  fill(INK);
   text(people === 1 ? "1 caretaker online" : people + " caretakers online", W - 16, 22);
   text("snacks eaten: " + p.fed, W - 16, 44);
 
   // Whose browser runs the creature
   textAlign(CENTER, CENTER);
   textSize(12);
-  fill(120);
+  fill(INK);
   let brainText = amBrain
     ? "its brain is running in YOUR browser"
     : "its brain is running in someone else's browser";
@@ -736,18 +798,19 @@ function drawHUD(p) {
 }
 
 
-function drawBar(x, y, label, value) {
-  fill(0);
+function drawBar(x, y, label, value, barColor) {
+  noStroke();
+  fill(INK);
   text(label, x, y);
 
-  noFill();
-  stroke(0);
+  fill(255, 180);
+  stroke(INK);
   strokeWeight(1);
-  rect(x + 50, y - 6, 100, 12);
+  rect(x + 50, y - 6, 100, 12, 6);
 
   noStroke();
-  fill(0);
-  rect(x + 50, y - 6, constrain(value, 0, 100), 12);
+  fill(barColor);
+  rect(x + 50, y - 6, constrain(value, 0, 100), 12, 6);
 }
 
 
@@ -755,8 +818,12 @@ function drawBar(x, y, label, value) {
 // PARTICLES
 // ========================================
 
-function addParticle(x, y, txt, vx, vy, size = 18) {
-  particles.push({ x, y, vx, vy, txt, size, life: 1 });
+function addParticle(x, y, txt, vx, vy, size = 18, col = INK) {
+  let c = color(col);
+  particles.push({
+    x, y, vx, vy, txt, size, life: 1,
+    rgb: [red(c), green(c), blue(c)]
+  });
 }
 
 
@@ -769,7 +836,7 @@ function drawParticles(dt) {
     pt.y += pt.vy * dt;
     pt.life -= dt * 0.8;
 
-    fill(0, 255 * max(0, pt.life));
+    fill(pt.rgb[0], pt.rgb[1], pt.rgb[2], 255 * max(0, pt.life));
     textSize(pt.size);
     text(pt.txt, pt.x, pt.y);
   }

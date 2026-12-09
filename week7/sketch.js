@@ -36,6 +36,13 @@ const MAX_SPEED = 620;
 
 const LIVES = 3;
 
+// One colour per row of bricks, top to bottom
+const ROW_COLORS = ["#ff4d6d", "#ff922b", "#fcc419", "#51cf66", "#339af0", "#845ef7"];
+
+const PADDLE_COLOR = "#5f3dc4";
+const BALL_COLOR = "#ff2d87";
+const INK = "#2b1b3d";
+
 // The logo is made of little squares this many pixels apart
 const LOGO_STEP = 5;
 
@@ -124,6 +131,9 @@ function makeBricks() {
 
         // The top two rows need two hits
         hits: row < 2 ? 2 : 1,
+
+        // Its colour as [red, green, blue]
+        rgb: hexToRgb(ROW_COLORS[row % ROW_COLORS.length]),
 
         // Flashes white when hit
         flash: 0
@@ -364,7 +374,8 @@ function breakIntoPieces(b) {
         y,
         vx: random(-120, 120) + ball.vx * 0.15,
         vy: random(-200, 40),
-        life: random(0.6, 1.2)
+        life: random(0.6, 1.2),
+        rgb: b.rgb
       });
     }
   }
@@ -392,7 +403,11 @@ function win() {
       tx: p.x,
       ty: p.y,
       delay: random(0, 0.8),
-      t: 0
+      t: 0,
+
+      // Starts in its brick's colour and ends in a rainbow across the logo
+      from: b.rgb,
+      to: rainbowAt(p.x / W)
     };
   });
 }
@@ -450,7 +465,6 @@ function logoPoints() {
 
 function drawLogo(dt) {
   noStroke();
-  fill(0);
 
   let near = !previewMode && mouseX >= 0 && mouseX <= W && mouseY >= 0 && mouseY <= H;
 
@@ -476,6 +490,11 @@ function drawLogo(dt) {
       }
     }
 
+    fill(
+      lerp(d.from[0], d.to[0], e),
+      lerp(d.from[1], d.to[1], e),
+      lerp(d.from[2], d.to[2], e)
+    );
     rect(x, y, LOGO_STEP - 1, LOGO_STEP - 1);
   }
 }
@@ -491,10 +510,24 @@ function drawBricks(dt) {
   for (let b of bricks) {
     if (b.hits <= 0) continue;
 
-    // Two-hit bricks are black, one-hit bricks are grey
-    let c = b.hits >= 2 ? 0 : 110;
-    fill(lerp(c, 255, b.flash));
-    rect(b.x, b.y, b.w, b.h);
+    // Flash white when hit
+    let [r, g, bl] = b.rgb;
+    fill(lerp(r, 255, b.flash), lerp(g, 255, b.flash), lerp(bl, 255, b.flash));
+    noStroke();
+    rect(b.x, b.y, b.w, b.h, 3);
+
+    // Two-hit bricks have a dark border until their first hit
+    if (b.hits >= 2) {
+      noFill();
+      stroke(INK);
+      strokeWeight(2.5);
+      rect(b.x + 1.5, b.y + 1.5, b.w - 3, b.h - 3, 3);
+      noStroke();
+    }
+
+    // A little shine on top
+    fill(255, 90);
+    rect(b.x + 4, b.y + 3, b.w - 8, 3, 2);
 
     b.flash = max(0, b.flash - dt * 6);
   }
@@ -503,14 +536,14 @@ function drawBricks(dt) {
 
 function drawPaddle() {
   noStroke();
-  fill(0);
+  fill(PADDLE_COLOR);
   rect(paddle.x - PADDLE_W / 2, PADDLE_Y, PADDLE_W, PADDLE_H, 5);
 }
 
 
 function drawBall() {
   noStroke();
-  fill(0);
+  fill(BALL_COLOR);
   ellipse(ball.x, ball.y, BALL_R * 2, BALL_R * 2);
 }
 
@@ -524,7 +557,7 @@ function drawDebris(dt) {
     p.y += p.vy * dt;
     p.life -= dt;
 
-    fill(0, 255 * constrain(p.life, 0, 1));
+    fill(p.rgb[0], p.rgb[1], p.rgb[2], 255 * constrain(p.life, 0, 1));
     rect(p.x, p.y, LOGO_STEP, LOGO_STEP);
   }
 
@@ -536,7 +569,7 @@ function drawHUD() {
   if (previewMode) return;
 
   noStroke();
-  fill(0);
+  fill(INK);
   textSize(14);
   textStyle(NORMAL);
 
@@ -544,8 +577,10 @@ function drawHUD() {
   text("SCORE " + score, 16, 24);
 
   textAlign(RIGHT, CENTER);
+  fill(BALL_COLOR);
   text("♥".repeat(max(lives, 0)), W - 16, 24);
 
+  fill(INK);
   textAlign(CENTER, CENTER);
 
   if (state === "ready") {
@@ -600,6 +635,33 @@ function pressed() {
   } else if (state === "win" && millis() - winTime > 2500) {
     newGame();
   }
+}
+
+
+// ========================================
+// COLOUR HELPERS
+// ========================================
+
+// "#ff922b" -> [255, 146, 43]
+function hexToRgb(hex) {
+  let n = parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+
+// A colour from the row colours, blended smoothly.
+// t = 0 is the first colour, t = 1 the last.
+function rainbowAt(t) {
+  let colors = ROW_COLORS.map(hexToRgb);
+  let pos = constrain(t, 0, 1) * (colors.length - 1);
+  let i = min(floor(pos), colors.length - 2);
+  let f = pos - i;
+
+  return [
+    lerp(colors[i][0], colors[i + 1][0], f),
+    lerp(colors[i][1], colors[i + 1][1], f),
+    lerp(colors[i][2], colors[i + 1][2], f)
+  ];
 }
 
 
